@@ -2,7 +2,7 @@ $TTL	30s
 $ORIGIN	mah.
 
 @	IN	SOA	ns1.mah.	admin.mah(
-	2026080101	; serial number
+	2026101500	; serial number
 	1h		; refresh
 	15m		; update retry
 	5d		; expiry
@@ -27,5 +27,7 @@ nfs01			IN	CNAME	gruvbox
 rpi-wireguard	IN	A	192.168.200.101
 immich			IN	A	192.168.200.102
 tailscale		IN	A	192.168.200.103
-karakeep			IN	A 	192.168.200.104
+karakeep		IN	A 	192.168.200.104
+miniflux		IN	A 	192.168.200.105
+pbs				IN	A 	192.168.200.64
 
