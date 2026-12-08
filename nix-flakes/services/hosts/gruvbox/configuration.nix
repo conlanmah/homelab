@@ -5,43 +5,59 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [./hardware-configuration.nix];
+  imports = [ ./hardware-configuration.nix ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking = {
-
     hostName = "gruvbox";
-
     networkmanager.enable = true;
-
     interfaces = {
-      eno1.ipv4.addresses = [{
-        address = "192.168.200.4";
-        prefixLength = 24;
-      }];
-      eno2.ipv4.addresses = [{
-        address = "192.168.150.4";
-        prefixLength = 24;
-      }];
+      eno1.ipv4.addresses = [
+        {
+          address = "192.168.200.4";
+          prefixLength = 24;
+        }
+      ];
+      eno2.ipv4.addresses = [
+        {
+          address = "192.168.150.4";
+          prefixLength = 24;
+        }
+      ];
     };
-
     defaultGateway = {
       address = "192.168.200.60";
       interface = "eno1";
     };
-
-    nameservers = ["192.168.200.32" "192.168.200.33" "192.168.50.1" "8.8.8.8"];
-
+    nameservers = [
+      "192.168.200.32"
+      "192.168.200.33"
+      "192.168.50.1"
+      "8.8.8.8"
+    ];
     firewall = {
       enable = true;
       interfaces."eno2" = {
         # for NFSv3; view with `rpcinfo -p`
-        allowedTCPPorts = [ 111  2049 4000 4001 4002 20048 ];
-        allowedUDPPorts = [ 111 2049 4000 4001  4002 20048 ];
+        allowedTCPPorts = [
+          111
+          2049
+          4000
+          4001
+          4002
+          20048
+        ];
+        allowedUDPPorts = [
+          111
+          2049
+          4000
+          4001
+          4002
+          20048
+        ];
       };
     };
   };
@@ -65,31 +81,38 @@
     variant = "";
   };
 
-
-  
-  nix.settings.trusted-users = [ "root" "conlan" ];
-
+  nix.settings.trusted-users = [
+    "root"
+    "conlan"
+  ];
   nixpkgs.config.allowUnfree = true;
-
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #  wget
+    #  wget
+    btop
+    proxmox-backup-client
   ];
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
-  
-  nix.settings.experimental-features = ["nix-command" "flakes"];
-  
+
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
   ######################################################################
   ################################### USERS ############################
   ######################################################################
-  
+
   users.users = {
     conlan = {
       isNormalUser = true;
       description = "conlan";
-      extraGroups = [ "networkmanager" "wheel" ];
+      extraGroups = [
+        "networkmanager"
+        "wheel"
+      ];
       packages = with pkgs; [
         tmux
       ];
@@ -105,13 +128,15 @@
   };
 
   users.groups = {
-    immich = {gid = 104;};
+    immich = {
+      gid = 104;
+    };
   };
 
   ################################################################
   ################ ZFS Settings ##################################
   ################################################################
-  
+
   boot.supportedFilesystems = [ "zfs" ];
   boot.zfs.forceImportRoot = false;
   boot.zfs.extraPools = [ "tank" ];
@@ -122,7 +147,6 @@
     autoSnapshot.enable = true;
   };
 
-
   #################################################################
   ################ NFS Settings ###################################
   #################################################################
@@ -130,23 +154,39 @@
   fileSystems."/export/vdisks" = {
     fsType = "none";
     device = "/tank/vdisks";
-    options = [ "bind" "x-systemd.requires=zfs-mount.service" "x-systemd.after=zfs-mount.service" ];
-  }; 
+    options = [
+      "bind"
+      "x-systemd.requires=zfs-mount.service"
+      "x-systemd.after=zfs-mount.service"
+    ];
+  };
   fileSystems."/export/isos" = {
     fsType = "none";
     device = "/tank/isos";
-    options = [ "bind" "x-systemd.requires=zfs-mount.service" "x-systemd.after=zfs-mount.service" ];
-  }; 
+    options = [
+      "bind"
+      "x-systemd.requires=zfs-mount.service"
+      "x-systemd.after=zfs-mount.service"
+    ];
+  };
   fileSystems."/export/immich-mars" = {
     fsType = "none";
     device = "/tank/immich-mars";
-    options = [ "bind" "x-systemd.requires=zfs-mount.service" "x-systemd.after=zfs-mount.service" ];
-  }; 
+    options = [
+      "bind"
+      "x-systemd.requires=zfs-mount.service"
+      "x-systemd.after=zfs-mount.service"
+    ];
+  };
   fileSystems."/export/karakeep" = {
     fsType = "none";
     device = "/tank/karakeep";
-    options = [ "bind" "x-systemd.requires=zfs-mount.service" "x-systemd.after=zfs-mount.service" ];
-  }; 
+    options = [
+      "bind"
+      "x-systemd.requires=zfs-mount.service"
+      "x-systemd.after=zfs-mount.service"
+    ];
+  };
 
   # Could easily make this a function, also is not nessesarily required
   # But is in general good practice and separates ZFS from NFS a bit
@@ -159,7 +199,7 @@
     statdPort = 4000;
 
     # TEMP CONFIG
-    # NARROW TO 150.0/24 ONCE DONE 
+    # NARROW TO 150.0/24 ONCE DONE
     exports = ''
       /export/vdisks        192.168.150.0/24(rw,sync,no_root_squash,no_subtree_check)
       /export/isos          192.168.150.0/24(rw,sync,no_root_squash,no_subtree_check)
