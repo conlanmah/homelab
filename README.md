@@ -7,6 +7,7 @@ Uses my two other projects:
 
 # TODO
 
+- [ ] secrets management
 - [ ] Proxmox Backup
 	- [x] pbs server created
 	- [x] Add guest agent
@@ -17,7 +18,7 @@ Uses my two other projects:
 - [ ] Remote storage
 - [ ] Make nix vm terraform module
 - [ ] Karakeep
-	- [ ] base install
+	- [x] base install
 	- [ ] secrets, storage
 	- [ ] ollama
 	- [ ] floccus?
@@ -59,7 +60,6 @@ Uses my two other projects:
 	~~- [ ] nixos-rebuild wrapper, use nh probably~~
 	~~- [ ] direnv prolly~~
 	~~- [ ] determine if terraform integration is better now for addressing~~
-	- [ ] secrets management
 	~~- [ ] dedicated builder host?~~
 		~~- [ ] where to put the base nix image?~~
 	- [x] Working Terraform Configuration
@@ -68,14 +68,13 @@ Uses my two other projects:
 - [x] Split proxmox lxc flake and deployer tool into separate repos
 
 Large Steps:
-- [ ] Borg Backup or Proxmox Backup
+- [ ] Borg Backup
 - [ ] Global DNS
 - [ ] Modularize or use Dendritic
 - [ ] DDNS
 - [ ] Extended Internet Access
 	- [ ] Reverse Proxy (nginx or traefik) or
 	- [ ] DMZ
-- [ ] Terraform for Proxmox
 - [ ] IP fabric?
 - [ ] Directory Services/SSO
 	- [ ] Kerberos?
@@ -92,8 +91,6 @@ Large Steps:
 - [ ] rclone?
 - [ ] NTP?
 - [ ] Music hosting recommended by O
-- [ ] Redo EVERYTHING once the proxmox-nixos project matures and stabilizes
-
 
 Remote file storage use cases:
 - Transfer files between phone and computer

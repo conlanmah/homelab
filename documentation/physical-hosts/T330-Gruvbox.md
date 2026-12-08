@@ -98,3 +98,18 @@ sudo mkdir -p /tank/isos/template/iso
 sudo chown -R root:root /tank/isos/template
 sudo chmod -R 755 /tank/isos/template
 ```
+
+# Backups
+
+Need to provide the token as a ENV var, and also do secrets in Nix
+
+```Bash
+
+proxmox-backup-client backup \
+	--auth-id 'conlan@pbs!gruvbox' \
+	--server 192.168.200.64 \
+	--datastore 18TB_USB_HDD \
+	test.pxar:/tmp/test-backup
+	
+
+```
