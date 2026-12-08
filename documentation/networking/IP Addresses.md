@@ -13,3 +13,5 @@
 | tailscale     | .103      |           |
 | ns1           | .32       |           |
 | ns2           | .33       |           |
+| pbs           | .64       |           |
+| debian-test   | .130      |           |

@@ -7,6 +7,13 @@ Uses my two other projects:
 
 # TODO
 
+- [ ] Proxmox Backup
+	- [x] pbs server created
+	- [x] Add guest agent
+	- [ ] Create backup schedule
+	- [ ] Back up nfs shares
+	- [ ] Create retention schedule
+	- [ ] Verify backup
 - [ ] Remote storage
 - [ ] Make nix vm terraform module
 - [ ] Karakeep
@@ -76,10 +83,11 @@ Large Steps:
 	- [ ] Authentik seems like the best
 - [ ] Paperless NGX
 - [ ] Find My Device
-- [ ] Gafana for dashboard
+- [ ] Dashboard/Reporting
+	- [ ] Gafana, Uptime Kuma?
+	- [ ] Easy monitor for SMART
 - [ ] Homepage app?
-- [ ] Uptime Kuma for Reporting
-- [ ] RSS reader
+- [ ] RSS reader, mini flux
 - [ ] git remote, code berg or something
 - [ ] rclone?
 - [ ] NTP?

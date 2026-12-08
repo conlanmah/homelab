@@ -5,10 +5,10 @@
 | NixOS | gruvbox  | home.arpa | 192.168.50.1 |
 # Interfaces
 
-| Interface | IP               | Purpose    | Gateway        |
-| --------- | ---------------- | ---------- | -------------- |
-| eno1      | 192.168.200.4/24 | Management | 192.168.200.60 |
-| eno2      | 192.168.150.4/24 | Storage    | N/A            |
+| Interface | IP               | Purpose    | Gateway        | Mac               |
+| --------- | ---------------- | ---------- | -------------- | ----------------- |
+| eno1      | 192.168.200.4/24 | Management | 192.168.200.60 | 10:98:36:9f:a0:6d |
+| eno2      | 192.168.150.4/24 | Storage    | N/A            | 10:98:36:9f:a0:6e |
 # Specs
 
 | Model               | CPU | RAM            |
