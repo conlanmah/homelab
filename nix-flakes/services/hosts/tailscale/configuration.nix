@@ -21,11 +21,10 @@
     interfaceName = "userspace-networking";
     useRoutingFeatures = "server";
     extraSetFlags = [
-      # "--advertise-exit-node"
-      "--advertise-routes=192.168.200.0/24"
+      "--advertise-exit-node=false"
+      "--advertise-routes=192.168.200.0/24,192.168.50.0/24"
     ];
   };
-
 
   ############################################################
   # Container / Proxmox LXC baseline
